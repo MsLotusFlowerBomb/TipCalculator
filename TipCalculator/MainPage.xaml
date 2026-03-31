@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TipCalculator.MainPage">
+
+    <Grid Padding="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.25*" />
+            <RowDefinition Height="0.25*" />
+            <RowDefinition Height="0.125*" />
+            <RowDefinition Height="0.25*" />
+            <RowDefinition Height="0.125*" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.5*" />
+            <ColumnDefinition Width="0.5*" />
+        </Grid.ColumnDefinitions>
+        <!--Declaring a style for grid-->
+        <Grid.Resources>
+            <Style TargetType="View"
+                   x:Key="centerFrame">
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style TargetType="Button"
+                   x:Key="SplitBtn">
+                <Setter Property="BackgroundColor" Value="Orange" />
+                <Setter  Property="VerticalOptions" Value="Center" />
+                <Setter Property="HeightRequest" Value="50" />
+                <Setter Property="WidthRequest" Value="50" />
+                <Setter Property="FontSize" Value="Body" />
+            </Style>
+
+            <Style TargetType="Label"
+                   x:Key="displayValue">
+                <Setter Property="FontSize" Value="36" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                 
+            </Style>
+        </Grid.Resources>
+
+        <Frame Background="LightBlue"
+               Grid.ColumnSpan="2"
+               Margin="10,10,5,5">
+            <VerticalStackLayout Style="{StaticResource centerFrame}">
+                <Label Text="ENTER BILL AMOUNT HERE: " />
+                <Entry x:Name="billAmntEntry"
+                       Keyboard="Numeric"
+                       FontAttributes="Bold"
+                       FontSize="36"
+                       Completed="billAmnt_Completed" />
+
+            </VerticalStackLayout> 
+        </Frame>
+
+        <Frame Background="LightSteelBlue"
+               Grid.Row="1"
+               Margin="10,10,5,5">
+            <VerticalStackLayout Style="{StaticResource centerFrame}">
+                <Label Text="TIP %: " />
+                <Label x:Name="tipPercentageLabel" Style="{StaticResource displayValue}" />
+            </VerticalStackLayout>
+        </Frame>
+        <Frame BackgroundColor="LightGreen"
+               Grid.Row="1"
+               Grid.Column="2"
+               Margin="10,10,5,5">
+            <VerticalStackLayout Style="{StaticResource centerFrame}">
+                <Label Text="TIP AMOUNT: " />
+                <Label x:Name="tipAmountLabel" Text="0" Style="{StaticResource displayValue}" />
+            </VerticalStackLayout>
+        </Frame>
+        
+        <Frame Background="Beige"
+               Grid.Row="2"
+               Grid.ColumnSpan="2"
+               Margin=" 10,5,10,10"
+               Padding="10">
+            <VerticalStackLayout
+                Style="{StaticResource centerFrame}">
+                <Label Text="Select tip %" />
+                <Slider x:Name="tipPercentageSlider" 
+                        WidthRequest="300"
+                        Minimum="0" Maximum="50"   
+                        ThumbColor="Orange" MinimumTrackColor="Orange" MaximumTrackColor="Red" 
+                        ValueChanged="tipPercentageSlider_ValueChanged" />
+            </VerticalStackLayout>
+        </Frame>
+        
+        <Frame Background="LightSteelBlue"
+                Grid.Row="3"
+               Margin="10,10,5,5">
+            <VerticalStackLayout Style="{StaticResource centerFrame}">
+                <Label Text="Split Bill BY: " />
+                <Label x:Name="splitBillLabel" Style="{StaticResource displayValue}" />
+            </VerticalStackLayout>
+        </Frame>
+        <Frame Background="LightGreen"
+               Grid.Row="3"
+               Grid.Column="2"
+               Margin=" 10,10,5,5">
+            <VerticalStackLayout Style="{StaticResource centerFrame}">
+                <Label Text="Amount Per Person: " />
+                <Label x:Name="amountPerPersonLabel" Style="{StaticResource displayValue}" />
+            </VerticalStackLayout>
+            
+        </Frame>
+        
+        <Frame Background="Beige"
+                Grid.Row="4"
+                Grid.ColumnSpan="2"
+               Margin="10,10,5,5">
+            <HorizontalStackLayout Style="{StaticResource centerFrame}">
+                <Button x:Name="btnMinus" Text="-" Style="{StaticResource SplitBtn}" Clicked="btnMinus_Clicked"/>
+                <Label Margin="10,0"
+                       VerticalOptions="Center" 
+                       Text="Select No. of Ppl"
+                       TextColor="Black" />
+                <Button x:Name="btnPlus" Text="+" Style="{StaticResource SplitBtn}" Clicked="btnPlus_Clicked"/>
+            </HorizontalStackLayout>
+
+        </Frame>
+
+    </Grid>
+
+</ContentPage>
